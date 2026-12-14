@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-paper: #FAFAF8;
+    --color-ivory: #FFFFFF;
+    --color-limestone: #F3F2EE;
+    --color-ink: #141413;
+    --color-ink-soft: #3B3A37;
+    --color-muted: #6E6C66;
+    --color-border: #E8E6E1;
+    --color-border-strong: #D6D3CB;
+    --color-brass: #A67C37;
+    --color-brass-dark: #876329;
+    --color-brass-soft: #F5EFE4;
+    --color-obsidian: #121211;
+  }
+
+  html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    line-height: 1.72;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #A67C37;
+    color: #FFFFFF;
+  }
+}
+
+/* ==========================================================================
+   STRICT 3-FONT EDITORIAL TYPOGRAPHY SYSTEM
+   1. Cormorant Garamond (Display Serif)
+   2. Inter (Clean English Sans & Tabular Numerals)
+   3. Hind Siliguri (Unified Bengali Script)
+   ========================================================================== */
+
+.font-display,
+.font-editorial,
+.font-stylish-title {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.font-signature {
+  font-family: 'WindSong', 'Cormorant Garamond', cursive;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+}
+
+.font-body,
+.font-sans-modern,
+.font-montserrat {
+  font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-stylish-bengali,
+.font-bengali-serif {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  letter-spacing: normal !important;
+}
+
+.font-bengali-heading {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: normal !important;
+  line-height: 1.35;
+}
+
+.font-bengali-body {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  letter-spacing: normal !important;
+  line-height: 1.82;
+}
+
+:lang(bn),
+:lang(bn) * {
+  letter-spacing: normal !important;
+}
+
+html[lang="bn"] body,
+html[lang="bn"] p,
+html[lang="bn"] li,
+html[lang="bn"] span {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4 {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  letter-spacing: normal !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Keyboard accessibility focus ring */
+:focus-visible {
+  outline: 2px solid #A67C37;
+  outline-offset: 3px;
+}
+
+/* Editorial hairline divider */
+.editorial-rule {
+  height: 1px;
+  background-color: #E8E6E1;
+}
+
+/* ==========================================================================
+   FINE-TUNED EDITORIAL BUTTON SYSTEM
+   ========================================================================== */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-[2px] px-6 py-3 bg-[#141413] text-[#FAFAF8] border border-[#141413] text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ease-out cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] hover:bg-[#A67C37] hover:border-[#A67C37] hover:-translate-y-[1px] hover:shadow-[0_8px_22px_rgba(166,124,55,0.24)] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-[2px] px-6 py-3.5 bg-[#A67C37] text-white border border-[#B88D44]/60 text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ease-out cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_14px_rgba(20,20,19,0.22)] hover:bg-[#BC9047] hover:border-[#C9A461] hover:-translate-y-[1px] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_10px_26px_rgba(166,124,55,0.3)] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+
+  .btn-champagne {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-[2px] px-6 py-3.5 bg-[#C9A461] text-[#141413] border border-[#D8B87B] text-[11px] font-semibold uppercase tracking-[0.16em] transition-all duration-300 ease-out cursor-pointer select-none shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-[#D6B476] hover:-translate-y-[1px] hover:shadow-[0_10px_24px_rgba(201,164,97,0.24)] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+
+  .btn-ghost-dark {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-[2px] px-6 py-3.5 bg-white/[0.05] text-[#FAFAF8] border border-white/25 backdrop-blur-sm text-[11px] font-medium uppercase tracking-[0.16em] transition-all duration-300 ease-out cursor-pointer select-none hover:bg-white/[0.11] hover:border-[#C9A461]/75 hover:text-white hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 min-h-[44px] rounded-[2px] px-5 py-2.5 bg-white text-[#141413] border border-[#DCD9D2] text-[11px] font-medium uppercase tracking-[0.15em] transition-all duration-300 ease-out cursor-pointer select-none hover:border-[#A67C37] hover:text-[#A67C37] hover:bg-[#FAFAF8] hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.985] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap;
+  }
+}
+
+/* Sound bar indicator used only during active audio playback */
+@keyframes barBounce {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-1 { animation: barBounce 0.9s ease-in-out infinite; transform-origin: bottom; }
+.animate-wave-2 { animation: barBounce 1.2s ease-in-out 0.2s infinite; transform-origin: bottom; }
+.animate-wave-3 { animation: barBounce 0.8s ease-in-out 0.4s infinite; transform-origin: bottom; }
+.animate-wave-4 { animation: barBounce 1.4s ease-in-out 0.1s infinite; transform-origin: bottom; }
+.animate-wave-5 { animation: barBounce 1.1s ease-in-out 0.3s infinite; transform-origin: bottom; }
+
+/* Synced scrubber fill utility */
+@keyframes coverflowFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Tactile 3D perspective stage for physical book covers */
+.book-stage {
+  perspective: 960px;
+}
+
+.book-volume {
+  transform: rotateY(0deg) translateY(0px);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.group:hover .book-volume {
+  transform: rotateY(-10deg) rotateX(2deg) translateY(-6px);
+  box-shadow: 12px 18px 34px rgba(20, 20, 19, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-volume,
+  .group:hover .book-volume {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Content visibility optimization for below-the-fold sections */
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 680px;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3F2EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CECAC1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A67C37;
+}
+
+/* ==========================================================================
+   CROSS-DEVICE RESPONSIVE & SAFE AREA UTILITIES
+   ========================================================================== */
+
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: clip;
+  position: relative;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

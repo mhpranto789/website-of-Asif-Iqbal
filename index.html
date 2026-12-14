@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Ignore and silence Vite WebSocket / HMR disconnection errors in AI Studio iframe environment -->
+    <script>
+      (function() {
+        window.addEventListener('unhandledrejection', function(event) {
+          var str = String(event.reason || (event.reason && event.reason.message) || '');
+          if (str.indexOf('WebSocket') !== -1 || str.indexOf('failed to connect to websocket') !== -1 || str.indexOf('closed without opened') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        });
+        window.addEventListener('error', function(event) {
+          var str = String(event.message || '');
+          if (str.indexOf('WebSocket') !== -1 || str.indexOf('[vite]') !== -1 || str.indexOf('closed without opened') !== -1) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        });
+      })();
+    </script>
+    <title>Asif Iqbal – The Polymath Builder | আসিফ ইকবাল</title>
+    <meta name="description" content="Official personal branding platform for Asif Iqbal (আসিফ ইকবাল) – Business transformation leader, entrepreneur, award-winning lyricist, educator, and humanitarian." />
+    <meta name="author" content="Asif Iqbal" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
+    <link rel="canonical" href="https://asifiqbal.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Asif Iqbal – The Polymath Builder | আসিফ ইকবাল" />
+    <meta property="og:description" content="Where strategy meets soul, and profit serves purpose. Explore the work, songwriting, ventures, and ideas of Asif Iqbal." />
+    <meta property="og:site_name" content="Asif Iqbal" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Asif Iqbal – The Polymath Builder | আসিফ ইকবাল" />
+    <meta name="twitter:description" content="Where strategy meets soul, and profit serves purpose. Explore the work, songwriting, ventures, and ideas of Asif Iqbal." />
+
+    <!-- Typography: Cormorant Garamond, Inter, Hind Siliguri + WindSong for Hero Signature -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=WindSong:wght@500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=WindSong:wght@500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600&family=WindSong:wght@500&display=swap"
+      />
+    </noscript>
+
+    <!-- Critical Asset Preload for Fast First Contentful Paint -->
+    <link rel="preload" as="image" href="/videos/hero-bg-poster.jpg" fetchpriority="high" />
+
+    <!-- Schema.org JSON-LD Structured Data for Person and WebSite -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://asifiqbal.com/#person",
+          "name": "Asif Iqbal",
+          "alternateName": "আসিফ ইকবাল",
+          "jobTitle": "Business Transformation Leader, Entrepreneur & Lyricist",
+          "description": "Bangladeshi business leader, founder of Achieve Consulting and Gaanchill Music, co-founder of ASIX, educator at IBA University of Dhaka, and award-winning lyricist.",
+          "knowsAbout": [
+            "Business Transformation",
+            "Retail Operations",
+            "Bengali Music & Lyric Writing",
+            "Artisan Craftsmanship",
+            "Executive Mentoring",
+            "Strategic Insight"
+          ],
+          "worksFor": [
+            {
+              "@type": "Organization",
+              "name": "Achieve Consulting"
+            },
+            {
+              "@type": "Organization",
+              "name": "Gaanchill Music"
+            },
+            {
+              "@type": "Organization",
+              "name": "ASIX"
+            },
+            {
+              "@type": "Organization",
+              "name": "Achieve Creative Intelligence Studio (ACIS)"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://asifiqbal.com/#website",
+          "url": "https://asifiqbal.com",
+          "name": "Asif Iqbal – The Polymath Builder",
+          "description": "Where strategy meets soul, and profit serves purpose.",
+          "publisher": {
+            "@id": "https://asifiqbal.com/#person"
+          },
+          "inLanguage": ["en", "bn"]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body class="bg-[#FAFAF8] text-[#141413] antialiased selection:bg-[#A67C37] selection:text-[#FFFFFF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

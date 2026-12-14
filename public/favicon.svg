@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Archival ink ground -->
+  <rect width="64" height="64" rx="10" fill="#181614"/>
+  <!-- Fine burnished brass hairline frame -->
+  <rect x="3" y="3" width="58" height="58" rx="7.5" stroke="#C49A62" stroke-opacity="0.45" stroke-width="1.25"/>
+
+  <!-- Symbolic 'A' monogram: editorial contrast legs + ascending brass bridge -->
+  <!-- Left leg (refined stroke + subtle serif foot) -->
+  <path d="M31.6 13.5L17.2 48.5H22.1L32.4 22.8L31.6 13.5Z" fill="#FBF9F5"/>
+  <rect x="14.5" y="47.2" width="10.2" height="2.3" fill="#FBF9F5"/>
+
+  <!-- Right leg (architectural weighted stem + serif foot) -->
+  <path d="M31.6 13.5L46.8 48.5H39.8L29.6 22.8L31.6 13.5Z" fill="#FBF9F5"/>
+  <rect x="37.2" y="47.2" width="12.3" height="2.3" fill="#FBF9F5"/>
+
+  <!-- Symbolic burnished brass crossbar (subtle rising apex / nib accent) -->
+  <path d="M23.8 39.2L32 34.4L40.2 39.2L32 41.2L23.8 39.2Z" fill="#C49A62"/>
+</svg>
