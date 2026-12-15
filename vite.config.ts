@@ -18,6 +18,7 @@ export default defineConfig(() => {
       target: 'es2022',
       cssMinify: true,
       sourcemap: false,
+      assetsInlineLimit: 4096,
       chunkSizeWarningLimit: 1200,
       reportCompressedSize: false,
       modulePreload: {
@@ -34,6 +35,9 @@ export default defineConfig(() => {
             }
             if (id.includes('node_modules/lucide-react/')) {
               return 'vendor-icons';
+            }
+            if (id.includes('/src/data/programGallery')) {
+              return 'data-gallery';
             }
           },
         },

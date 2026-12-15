@@ -17,6 +17,35 @@ async function startServer() {
   // Initialize Gemini API client
   const ai = new GoogleGenAI();
 
+  // Contact inquiry route (mirrors Vercel serverless function /api/contact.js)
+  app.post('/api/contact', (req, res) => {
+    const { name, email, organisation, enquiryType, message } = req.body || {};
+    const cleanName = typeof name === 'string' ? name.trim() : '';
+    const cleanEmail = typeof email === 'string' ? email.trim() : '';
+    const cleanMessage = typeof message === 'string' ? message.trim() : '';
+
+    if (!cleanName || !cleanEmail || !cleanMessage) {
+      return res.status(400).json({
+        error: 'Missing required fields: name, email, and message are required.',
+      });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: 'Invalid email address provided.' });
+    }
+
+    console.log(
+      `[Contact Submission] Category: ${enquiryType || 'general'} | From: ${cleanName} <${cleanEmail}> | Org: ${organisation || 'N/A'}`
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: 'Your inquiry has been received. Our team will review your message promptly.',
+      receivedAt: new Date().toISOString(),
+      referenceId: `INQ-${Date.now().toString(36).toUpperCase()}`,
+    });
+  });
+
   // High-fidelity AI Text-To-Speech Route
   app.post('/api/tts', async (req, res) => {
     try {

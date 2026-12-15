@@ -143,7 +143,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onNavigate, onOpenGallery,
             {language === 'en' ? 'The Journey of a Polymath Builder' : 'এক নির্মাতার জীবনগাথা'}
           </h1>
 
-          <p className="font-editorial italic text-lg sm:text-2xl text-[#575550]">
+          <p className="font-editorial italic text-lg sm:text-2xl text-[#966D28]">
             “{t.brand.brandLine}”
           </p>
 

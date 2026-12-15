@@ -59,7 +59,7 @@ export const PortraitSlot: React.FC<PortraitSlotProps> = ({
         <div className="font-display text-3xl font-medium text-[#141413]">
           {language === 'en' ? 'Asif Iqbal' : 'আসিফ ইকবাল'}
         </div>
-        <p className="font-editorial italic text-base text-[#575550] leading-relaxed">
+        <p className="font-editorial italic text-base text-[#966D28] leading-relaxed">
           “
           {language === 'en'
             ? 'Where strategy meets soul, and profit serves purpose.'

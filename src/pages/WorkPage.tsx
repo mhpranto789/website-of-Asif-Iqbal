@@ -6,6 +6,7 @@ import { ProgramPhotoPlate } from '../components/ProgramPhotoPlate';
 import { ProgramLightbox } from '../components/ProgramLightbox';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { ScrollSection } from '../components/ScrollReveal';
+import { CorporateImpactInfographic } from '../components/CorporateImpactInfographic';
 
 interface WorkPageProps {
   onNavigate: (route: RoutePath, preselectedCategory?: EnquiryCategory) => void;
@@ -198,6 +199,8 @@ export const WorkPage: React.FC<WorkPageProps> = ({ onNavigate, onOpenGallery, l
               : 'প্রতিষ্ঠানের প্রেক্ষাপট, নেতৃত্বমূলক ভূমিকা এবং বাস্তব ফলাফল সংক্রান্ত ঐতিহাসিক তথ্য।'}
           </p>
         </div>
+
+        <CorporateImpactInfographic language={language} />
 
         <div className="space-y-5 sm:space-y-7">
           {careerMilestones.map((milestone) => (

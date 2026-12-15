@@ -7,7 +7,6 @@ import {
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ScrollProgressBar } from './ScrollReveal';
 
 interface NavigationProps {
   currentRoute: RoutePath;
@@ -245,7 +244,6 @@ export const Navigation: React.FC<NavigationProps> = ({
             </button>
           </div>
         </div>
-        <ScrollProgressBar className="absolute bottom-0 inset-x-0" />
       </header>
 
       {/* Editorial Mobile Navigation Drawer */}

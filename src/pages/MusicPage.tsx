@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { GaanChillSoundLounge } from '../components/GaanChillSoundLounge';
 import { CustomSongCard } from '../components/CustomSongCard';
 import { ScrollSection } from '../components/ScrollReveal';
+import { LyricalTimelineInfographic } from '../components/LyricalTimelineInfographic';
 
 interface MusicPageProps {
   onNavigate: (route: RoutePath, preselectedCategory?: EnquiryCategory) => void;
@@ -85,6 +86,11 @@ export const MusicPage: React.FC<MusicPageProps> = ({ language }) => {
               : 'কর্মজীবনে বহু মর্যাদাপূর্ণ পুরস্কারে ভূষিত আসিফ ইকবাল তাঁর সকল গানে একনিষ্ঠ গীতিকার হিসেবেই কাজ করেছেন।'}
           </div>
         </div>
+      </ScrollSection>
+
+      {/* Four-Decade Lyrical Timeline Infographic */}
+      <ScrollSection className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <LyricalTimelineInfographic language={language} />
       </ScrollSection>
 
       {/* Studio Listening Room */}

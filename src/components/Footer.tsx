@@ -158,7 +158,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, language }) => {
                 {language === 'en' ? 'আসিফ ইকবাল' : 'Asif Iqbal'}
               </div>
             </div>
-            <p className="font-editorial italic text-lg text-[#D8D5CE] max-w-sm leading-relaxed">
+            <p className="font-editorial italic text-lg text-[#DEC083] max-w-sm leading-relaxed">
               “{t.footer.brandStatement}”
             </p>
             <p className="text-xs text-[#827F78] leading-relaxed max-w-md pt-1">

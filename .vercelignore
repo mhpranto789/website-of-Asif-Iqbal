@@ -1,0 +1,14 @@
+# Exclude local dev, AI Studio metadata, and archives from Vercel deployments
+.aistudio
+.git
+.env
+.env.local
+node_modules
+dist
+server.ts
+bun.lock
+CONTENT_REVIEW.md
+metadata.json
+*.tar.gz
+*.zip
+*.log

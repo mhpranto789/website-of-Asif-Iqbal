@@ -5,6 +5,7 @@ import { translations } from '../data/translations';
 import { fourVentures, publishedBooks, musicItems } from '../data/siteContent';
 import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
 import { PolymathMatrix } from '../components/PolymathMatrix';
+import { PolymathConvergenceInfographic } from '../components/PolymathConvergenceInfographic';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { ScrollSection, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
 import { HeroBackgroundVideo } from '../components/HeroBackgroundVideo';
@@ -174,7 +175,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenGallery, l
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[#F5F4F0] tracking-[0.12em] sm:tracking-[0.14em] truncate"
+                    className="font-extralight text-[#F5F4F0] tracking-[0.16em] sm:tracking-[0.18em] truncate"
                   >
                     {language === 'en' ? activeRole.en : activeRole.bn}
                   </motion.span>
@@ -186,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenGallery, l
               <h1 className="text-4xl sm:text-6xl lg:text-[74px] font-medium tracking-[-0.02em] text-[#FAFAF8] leading-[1.03] text-balance">
                 {language === 'en' ? (
                   <>
-                    <span className="font-signature block font-medium tracking-normal text-[52px] sm:text-7xl lg:text-[94px] leading-[1.12] py-1 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+                    <span className="font-signature block font-medium tracking-normal text-[44px] sm:text-[60px] lg:text-[76px] leading-[1.12] py-1 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
                       Asif Iqbal
                     </span>
                     <span className="font-stylish-bengali block text-xl sm:text-3xl font-normal text-[#D8D5CE] pt-1">
@@ -213,7 +214,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenGallery, l
             </p>
 
             {/* Editorial Pull-Quote (Top & Bottom Hairlines) */}
-            <blockquote className="py-3.5 sm:py-4 border-y border-white/15 max-w-xl font-editorial italic text-[17px] sm:text-xl text-[#F5F4F0] leading-relaxed">
+            <blockquote className="py-3.5 sm:py-4 border-y border-[#C9A461]/40 max-w-xl font-editorial italic text-[17px] sm:text-xl text-[#E4C589] leading-relaxed">
               “{t.brand.brandLine}”
             </blockquote>
 
@@ -289,6 +290,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenGallery, l
         </div>
 
         <PolymathMatrix language={language} onNavigate={onNavigate} onOpenGallery={openGallery} />
+
+        <PolymathConvergenceInfographic language={language} onNavigate={onNavigate} />
       </ScrollSection>
 
       {/* SECTION 4: ASYMMETRIC EDITORIAL VENTURES SHOWCASE */}
@@ -688,66 +691,114 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenGallery, l
           </button>
         </div>
 
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
-          {publishedBooks.map((book) => (
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {publishedBooks.map((book, idx) => (
             <StaggerItem key={book.id}>
               <article
-                className={`group h-full border flex flex-col justify-between p-5 sm:p-7 space-y-5 sm:space-y-6 transition-all duration-300 hover:-translate-y-0.5 ${
-                  book.type === 'manuscript'
-                    ? 'bg-[#F3F2EE] border-[#E8E6E1] hover:border-[#A67C37]/60'
-                    : 'bg-white border-[#E8E6E1] hover:border-[#A67C37]/70'
-                }`}
+                className="group relative h-full bg-white border border-[#E8E6E1] hover:border-[#A67C37] shadow-[0_8px_28px_rgba(20,20,19,0.04)] hover:shadow-[0_20px_48px_rgba(20,20,19,0.11)] flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="space-y-5">
-                  {book.coverImage ? (
-                    <div className="book-stage w-full aspect-[4/3] bg-[#F3F2EE] flex items-center justify-center p-6">
-                      <div className="book-volume h-full aspect-[2/3] shadow-[6px_14px_26px_rgba(20,20,19,0.16)] overflow-hidden bg-white">
+                {/* Top Brass Focus Bar */}
+                <span
+                  className="absolute top-0 inset-x-0 h-[2.5px] bg-[#A67C37] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 z-20"
+                  aria-hidden="true"
+                />
+
+                <div>
+                  {/* Illuminated Museum Plinth for Book Cover */}
+                  <div className="book-stage relative w-full h-[310px] sm:h-[360px] bg-gradient-to-b from-[#1A1917] via-[#131211] to-[#1D1B17] flex items-center justify-center p-6 sm:p-7 overflow-hidden">
+                    {/* Subtle Warm Spotlight behind the book */}
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(201,164,97,0.26)_0%,rgba(201,164,97,0.06)_42%,transparent_72%)] opacity-85 group-hover:opacity-100 transition-opacity duration-500"
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="pointer-events-none absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/45 to-transparent"
+                      aria-hidden="true"
+                    />
+
+                    {/* Subtle Edition Index */}
+                    <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.2em] text-[#C9A461]/85 font-medium tabular-nums z-10">
+                      0{idx + 1} · {language === 'en' ? book.statusEn : book.statusBn}
+                    </span>
+
+                    {book.coverImage ? (
+                      <div className="book-volume relative z-10 h-[86%] aspect-[2/3] shadow-[0_24px_48px_rgba(0,0,0,0.62)] ring-1 ring-[#C9A461]/35 group-hover:ring-[#E4C589]/70 overflow-hidden bg-[#0E0E0D] transition-all duration-500">
                         <img
                           src={book.coverImage}
                           alt={language === 'en' ? book.titleEn : book.titleBn}
-                          className="w-full h-full object-contain"
+                          className="w-full h-full object-cover"
                           loading="lazy"
                           decoding="async"
                         />
+                        {/* Crisp Book Spine Highlight */}
+                        <div
+                          className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/35 via-white/15 to-transparent"
+                          aria-hidden="true"
+                        />
                       </div>
-                    </div>
-                  ) : (
-                    <div className="w-full aspect-[4/3] bg-[#121211] text-[#FAFAF8] flex flex-col items-center justify-center p-6 text-center space-y-2.5">
-                      <span className="font-stylish-bengali text-lg sm:text-xl text-[#EAE8E3]">
-                        ‘বৃক্ষ তোমার নাম কী? ফলে পরিচয়’
-                      </span>
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9A461]">
-                        {language === 'en' ? 'Unpublished Manuscript' : 'অপ্রকাশিত পাণ্ডুলিপি'}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] uppercase tracking-[0.16em] text-[#A67C37] font-medium">
-                      {language === 'en' ? book.statusEn : book.statusBn}
-                    </div>
-                    <h3 className="font-display text-2xl sm:text-[26px] font-medium text-[#141413] group-hover:text-[#A67C37] transition-colors leading-snug">
-                      {language === 'en' ? book.titleEn : book.titleBn}
-                    </h3>
-                    <p className="text-xs text-[#6E6C66] leading-relaxed">
-                      {language === 'en' ? book.subtitleEn : book.subtitleBn}
-                    </p>
+                    ) : (
+                      <div className="book-volume relative z-10 h-[86%] aspect-[2/3] bg-gradient-to-br from-[#23201B] via-[#161513] to-[#0E0E0D] border border-[#C9A461]/45 shadow-[0_24px_48px_rgba(0,0,0,0.65)] p-5 flex flex-col justify-between text-center">
+                        <div className="text-[9px] uppercase tracking-[0.22em] text-[#C9A461] pt-1">
+                          Asif Iqbal
+                        </div>
+                        <div className="space-y-3 py-3 border-y border-[#C9A461]/30">
+                          <span className="font-stylish-bengali block text-lg sm:text-xl text-[#F5EFE2] leading-snug">
+                            বৃক্ষ তোমার নাম কী?
+                          </span>
+                          <span className="block text-[9px] uppercase tracking-[0.2em] text-[#C9A461]/90">
+                            {language === 'en' ? 'Manuscript Edition' : 'পাণ্ডুলিপি সংস্করণ'}
+                          </span>
+                        </div>
+                        <div className="text-[9px] uppercase tracking-[0.18em] text-[#A5A29B]">
+                          {language === 'en' ? 'Draft Monograph' : 'অপ্রকাশিত পাণ্ডুলিপি'}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  <p className="text-sm text-[#575550] leading-relaxed">
-                    {language === 'en' ? book.themeEn : book.themeBn}
-                  </p>
+                  {/* Highlighted Book Title & Focused Editorial Copy */}
+                  <div className="p-5 sm:p-7 space-y-3">
+                    <div className="space-y-2">
+                      <h3 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#141413] group-hover:text-[#966D28] transition-colors leading-[1.14] tracking-[-0.015em]">
+                        {language === 'en' ? book.titleEn : book.titleBn}
+                      </h3>
+                      <div
+                        className="w-10 h-[2px] bg-[#A67C37] group-hover:w-16 transition-all duration-300"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <p className="text-xs sm:text-[13px] font-medium text-[#8E6727] leading-snug">
+                      {language === 'en' ? book.subtitleEn : book.subtitleBn}
+                    </p>
+
+                    <p className="text-[13px] text-[#6E6C66] leading-relaxed line-clamp-2 pt-0.5">
+                      {language === 'en' ? book.themeEn : book.themeBn}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="pt-5 border-t border-[#EFECE7]">
+                <div className="px-5 sm:px-7 pb-5 sm:pb-6 pt-4 border-t border-[#EFECE7] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => onNavigate('ideas')}
-                    className="text-xs font-medium uppercase tracking-[0.14em] text-[#141413] hover:text-[#A67C37] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="min-h-[36px] text-xs font-semibold uppercase tracking-[0.14em] text-[#141413] hover:text-[#A67C37] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <span>{language === 'en' ? 'Read overview' : 'বিস্তারিত পড়ুন'}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
+
+                  {book.orderUrl && (
+                    <a
+                      href={book.orderUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[36px] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A67C37] hover:text-[#141413] inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>{language === 'en' ? 'Order' : 'অর্ডার'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </article>
             </StaggerItem>

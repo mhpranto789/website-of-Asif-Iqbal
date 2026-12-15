@@ -336,7 +336,7 @@ export const publishedBooks: BookItem[] = [
   },
   {
     id: 'brikkho-tomar-naam-ki',
-    titleEn: 'Brikkho Tomar Naam Ki? (বৃক্ষ তোমার নাম কী?)',
+    titleEn: 'Brikkho Tomar Naam Ki?',
     titleBn: 'বৃক্ষ তোমার নাম কী?',
     subtitleEn: 'Autobiographical Manuscript & Philosophical Framework',
     subtitleBn: 'অপ্রকাশিত পাণ্ডুলিপি ও দার্শনিক রূপরেখা',
